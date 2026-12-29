@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 双评阅卷系统 · 本地教师工作台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>AI 双评阅卷系统</h1>
+  <p class="sub">双评三评搬给 AI · 本地运行 · 数据不出本机 · AI 评分仅供参考，教师终评为准</p>
+  <p id="keyStatus" class="badge">正在检查模型配置…</p>
+</header>
+<main>
+  <section class="card">
+    <h2>考试</h2>
+    <div class="row wrap"><button id="demoBtn" class="primary">▶ 一键载入 Demo（没 Key 也能看全流程）</button><button id="demoFiveBtn">▶ 五人格 Demo（去极值）</button><button id="presetBtn">✎ 高考作文预设（一键建考试）</button></div>
+    <p id="presetHint" class="hint" hidden></p>
+    <form id="examForm" class="row wrap">
+      <input name="title" placeholder="考试标题，如：高二历史期中" required>
+      <input name="subject" placeholder="科目" size="8">
+      <label>满分 <input name="total_score" type="number" value="100" min="1" style="width:70px"></label>
+      <label>分差阈值 <input name="threshold" type="number" value="2" min="0" step="0.5" style="width:60px"></label>
+      <button>新建考试</button>
+    </form>
+    <ul id="examList" class="list"></ul>
+  </section>
+  <section class="card" id="detailCard" hidden>
+    <h2 id="detailTitle">考试详情</h2>
+    <h3>题目与采分点</h3>
+    <form id="questionForm" class="col">
+      <div class="row wrap">
+        <input name="number" placeholder="小题号，如 1" required size="8">
+        <input name="title" placeholder="题目标题（可选）" style="flex:1">
+        <label>满分 <input name="max_score" type="number" value="10" min="0.5" step="0.5" style="width:70px"></label>
+      </div>
+      <textarea name="reference_answer" rows="2" placeholder="参考答案"></textarea>
+      <textarea name="scoring_points" rows="2" placeholder="采分点，如：要点一 4 分；要点二 3 分；条理 3 分"></textarea>
+      <button>添加题目</button>
+    </form>
+    <ul id="questionList" class="list"></ul>
+    <h3>答卷导入（批量图片，自动匿名编号）</h3>
+    <div class="row wrap">
+      <input type="file" id="paperFiles" accept="image/*" multiple>
+      <button id="uploadBtn">上传答卷</button>
+      <button id="gradeAllBtn" class="primary">开始评分（待评/异常）</button>
+      <a id="exportLink" href="#" download>⬇ 导出成绩 CSV</a>
+    </div>
+    <p class="hint">姓名映射可选：上传后在答卷行里填姓名。答卷图片只存在本机 data/uploads/，评分时只发给你自己在 .env 里配置的模型接口。</p>
+    <div id="paperList"></div>
+    <h3>统计</h3>
+    <div id="statsBox">暂无数据</div>
+  </section>
+</main>
+<div id="reviewModal" class="modal" hidden>
+  <div class="modal-box">
+    <h3>教师终评</h3>
+    <div class="review-grid">
+      <img id="reviewImg" alt="答卷原图">
+      <div><div id="reviewAB"></div><form id="finalForm" class="col"></form></div>
+    </div>
+    <div class="row"><button id="finalSubmit" class="primary">定稿</button><button id="reviewClose">取消</button></div>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
